@@ -4,8 +4,11 @@
 export const GITHUB_NUTZER = 'lukas2138';
 /** Nur Repositories mit diesem Namensanfang gelten als App. */
 export const PRAEFIX = 'tz-app-';
-/** Diese Repositories werden nicht als App angezeigt. */
-export const AUSGESCHLOSSEN: readonly string[] = ['tz-app-startseite'];
+/**
+ * Diese Repositories werden nie als App angezeigt.
+ * tz-app-kern: enthält nur zentrale Daten für andere Apps, nicht zur öffentlichen Nutzung.
+ */
+export const AUSGESCHLOSSEN: readonly string[] = ['tz-app-startseite', 'tz-app-kern'];
 
 export interface App {
   /** Repository-Name, z. B. „tz-app-schadenkonten“ */

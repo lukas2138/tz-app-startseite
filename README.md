@@ -11,7 +11,8 @@
   dessen Name mit **`tz-app-`** beginnt, als Kachel an.
 - Neue Apps erscheinen dadurch **automatisch** – Repository `tz-app-…` anlegen, Inhalt pushen,
   GitHub Pages einschalten.
-- Nicht angezeigt werden: diese Startseite selbst, leere Repositories, Forks, archivierte Repositories.
+- Nicht angezeigt werden: diese Startseite selbst, `tz-app-kern` (nur zentrale Daten für andere Apps),
+  leere Repositories, Forks, archivierte Repositories.
 - „App öffnen“ führt auf die GitHub-Pages-Adresse (oder auf die unter *About → Website* eingetragene Adresse).
   Ohne GitHub Pages zeigt die Kachel „noch nicht veröffentlicht“ und nur den Quellcode-Link.
 - Als Symbol wird `icons/icon.svg` der jeweiligen App verwendet, sonst ein Kreis mit Anfangsbuchstaben.
