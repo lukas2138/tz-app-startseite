@@ -6,7 +6,6 @@ import {
 interface GithubRepo {
   name: string;
   description: string | null;
-  html_url: string;
   homepage: string | null;
   has_pages: boolean;
   fork: boolean;
@@ -27,7 +26,7 @@ interface CacheEintrag {
 function istGithubRepo(v: unknown): v is GithubRepo {
   if (typeof v !== 'object' || v === null) return false;
   const r = v as Record<string, unknown>;
-  return typeof r['name'] === 'string' && typeof r['html_url'] === 'string';
+  return typeof r['name'] === 'string';
 }
 
 function ausCache(): GithubRepo[] | null {
@@ -87,7 +86,6 @@ function zuApp(r: GithubRepo): App {
     titel: z.titel ?? titelAusName(r.name),
     beschreibung: z.beschreibung ?? r.description ?? '',
     url: homepage ? homepage : r.has_pages ? pagesUrl(r.name) : null,
-    quellcode: r.html_url,
     aktualisiert: r.pushed_at,
   };
 }

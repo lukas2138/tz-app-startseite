@@ -23,6 +23,7 @@ h2 { font-size: 1rem; }
 
 .kopf { display: flex; align-items: center; gap: 1rem; padding: .6rem 1rem; background: var(--blau); color: #fff; position: sticky; top: 0; z-index: 5; min-height: 3.1rem; }
 .kopf-hinweis { font-size: .8rem; opacity: .8; margin-right: auto; }
+.kopf-logo { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fff; }
 
 .knopf { font: inherit; font-size: .9rem; padding: .45rem .8rem; border: 1px solid var(--linie); border-radius: var(--radius); background: #fff; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: .3rem; text-decoration: none; }
 .knopf:hover { border-color: var(--blau); }

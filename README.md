@@ -14,7 +14,7 @@
 - Nicht angezeigt werden: diese Startseite selbst, `tz-app-kern` (nur zentrale Daten für andere Apps),
   leere Repositories, Forks, archivierte Repositories.
 - „App öffnen“ führt auf die GitHub-Pages-Adresse (oder auf die unter *About → Website* eingetragene Adresse).
-  Ohne GitHub Pages zeigt die Kachel „noch nicht veröffentlicht“ und nur den Quellcode-Link.
+  Ohne GitHub Pages zeigt die Kachel „noch nicht veröffentlicht“.
 - Als Symbol wird `icons/icon.svg` der jeweiligen App verwendet, sonst ein Kreis mit Anfangsbuchstaben.
 - Die Beschreibung kommt aus der Repository-Beschreibung (*About*) oder aus `src/apps.ts`.
 - Ist GitHub nicht erreichbar (z. B. Abfragegrenze von 60/Stunde ohne Anmeldung), werden die
@@ -43,6 +43,7 @@ In den Repository-Einstellungen muss unter *Settings → Pages → Source* „Gi
 | `src/main.ts` | Kacheln erzeugen |
 | `src/github.ts` | Repositories von GitHub laden, filtern, zwischenspeichern |
 | `src/apps.ts` | Einstellungen, feste Angaben, Rückfall-Liste |
+| `public/icons/tz-logo.jpg` | Logo Technischer Zug – OV Lehrte (Kopf rechts) |
 
 ### Entwickeln
 

@@ -62,7 +62,6 @@ function appKarte(app: App): HTMLElement {
   } else {
     fuss.append(el('span', 'marke', 'noch nicht veröffentlicht'));
   }
-  fuss.append(link(app.quellcode, 'knopf', 'Quellcode'));
 
   karte.append(kopf, text, fuss);
 

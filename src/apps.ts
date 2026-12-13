@@ -17,7 +17,6 @@ export interface App {
   beschreibung: string;
   /** Adresse der laufenden App (GitHub Pages), null wenn (noch) nicht veröffentlicht */
   url: string | null;
-  quellcode: string;
   /** ISO-Datum der letzten Änderung, falls bekannt */
   aktualisiert: string | null;
 }
@@ -45,7 +44,6 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
 export const BEKANNT: readonly string[] = ['tz-app-schadenkonten'];
 
 export const pagesUrl = (repo: string): string => `https://${GITHUB_NUTZER}.github.io/${repo}/`;
-export const repoUrl = (repo: string): string => `https://github.com/${GITHUB_NUTZER}/${repo}`;
 
 /** „tz-app-einsatz-tagebuch“ → „Einsatz Tagebuch“ */
 export function titelAusName(repo: string): string {
@@ -65,7 +63,6 @@ export function bekannteApps(): App[] {
       titel: z.titel ?? titelAusName(repo),
       beschreibung: z.beschreibung ?? '',
       url: pagesUrl(repo),
-      quellcode: repoUrl(repo),
       aktualisiert: null,
     };
   });
