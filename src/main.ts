@@ -1,4 +1,5 @@
 import './style.css';
+import './thema';
 import { bekannteApps, type App } from './apps';
 import { appsLaden } from './github';
 

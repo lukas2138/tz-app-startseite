@@ -6,6 +6,7 @@
   <title>TZ-Apps – Übersicht</title>
   <meta name="description" content="Übersicht aller TZ-Apps – alles läuft im Browser, kein Login, kein Server.">
   <meta name="theme-color" content="#003399">
+  <script>try{var t=localStorage.getItem('tz-thema');if(t==='hell'||t==='dunkel')document.documentElement.dataset.thema=t}catch(e){}</script>
   <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
   <script type="module" src="/src/main.ts"></script>
 </head>
@@ -13,6 +14,7 @@
   <header class="kopf">
     <h1>TZ-Apps</h1>
     <span class="kopf-hinweis">Übersicht aller Apps</span>
+    <button class="knopf-start" id="btn-thema" type="button"><span class="thema-symbol" data-thema-symbol></span><span class="nur-breit">&nbsp;Darstellung: <span data-thema-text>Automatisch</span></span></button>
     <img class="kopf-logo" src="/icons/tz-logo.jpg" alt="Logo Technischer Zug – OV Lehrte" width="192" height="192">
   </header>
 

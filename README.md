@@ -24,6 +24,12 @@
   in `src/apps.ts` unter `BEKANNT` eingetragenen Apps angezeigt. Die Antwort wird 10 Minuten
   im Browser (sessionStorage) zwischengespeichert.
 
+## Darstellung hell/dunkel
+
+Umschalter oben rechts: **Automatisch** (Systemeinstellung des Browsers, Standard) → **Hell** → **Dunkel**.
+Umsetzung wie in tz-app-einsatztagebuch (`src/thema.ts`); die Wahl wird im Browser unter `tz-thema` gespeichert
+und gilt damit auch in den anderen TZ-Apps mit demselben Umschalter.
+
 ## Anpassen
 
 In `src/apps.ts`:
@@ -44,6 +50,7 @@ In den Repository-Einstellungen muss unter *Settings → Pages → Source* „Gi
 |---|---|
 | `index.html`, `src/style.css` | Oberfläche |
 | `src/main.ts` | Kacheln erzeugen |
+| `src/thema.ts` | Umschalter hell/dunkel |
 | `src/github.ts` | Repositories von GitHub laden, filtern, zwischenspeichern |
 | `src/apps.ts` | Einstellungen, feste Angaben, Rückfall-Liste |
 | `public/icons/tz-logo.jpg` | Logo Technischer Zug – OV Lehrte (Kopf rechts) |

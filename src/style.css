@@ -10,12 +10,43 @@
   --flaeche: #f4f6fa;
   --karte: #fff;
   --text: #111827;
+  --eingabe: #fff;
+  --link: #003399;
+  color-scheme: light;
   --radius: 8px;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
   background: var(--flaeche);
 }
+/* Dunkles Layout (wie tz-app-einsatztagebuch): folgt der Systemeinstellung, außer es wurde „Hell“ oder „Dunkel“ gewählt */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-thema="hell"]) {
+  --blau: #1e3a8a;
+  --rot: #f87171;
+  --grau: #9ca3af;
+  --linie: #374151;
+  --flaeche: #0f1115;
+  --karte: #1a1d24;
+  --text: #e5e7eb;
+  --eingabe: #12151b;
+  --link: #93b4ff;
+  color-scheme: dark;
+  }
+}
+:root[data-thema="dunkel"] {
+  --blau: #1e3a8a;
+  --rot: #f87171;
+  --grau: #9ca3af;
+  --linie: #374151;
+  --flaeche: #0f1115;
+  --karte: #1a1d24;
+  --text: #e5e7eb;
+  --eingabe: #12151b;
+  --link: #93b4ff;
+  color-scheme: dark;
+}
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 h1, h2 { margin: 0; }
 h1 { font-size: 1.15rem; }
@@ -23,11 +54,16 @@ h2 { font-size: 1rem; }
 
 .kopf { display: flex; align-items: center; gap: 1rem; padding: .6rem 1rem; background: var(--blau); color: #fff; position: sticky; top: 0; z-index: 5; min-height: 3.1rem; }
 .kopf-hinweis { font-size: .8rem; opacity: .8; margin-right: auto; }
+.knopf-start { font: inherit; font-size: .9rem; font-weight: 600; padding: .4rem .75rem; border: 1px solid rgba(255,255,255,.6); border-radius: var(--radius); background: transparent; color: #fff; cursor: pointer; white-space: nowrap; }
+.knopf-start:hover { background: rgba(255,255,255,.15); }
+.knopf-start:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.thema-symbol { display: inline-flex; vertical-align: -.15em; }
+.thema-symbol svg { width: 1.05em; height: 1.05em; }
 .kopf-logo { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fff; }
 
-.knopf { font: inherit; font-size: .9rem; padding: .45rem .8rem; border: 1px solid var(--linie); border-radius: var(--radius); background: #fff; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: .3rem; text-decoration: none; }
-.knopf:hover { border-color: var(--blau); }
-.knopf:focus-visible { outline: 2px solid var(--blau); outline-offset: 2px; }
+.knopf { font: inherit; font-size: .9rem; padding: .45rem .8rem; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--eingabe); color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: .3rem; text-decoration: none; }
+.knopf:hover { border-color: var(--link); }
+.knopf:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .knopf.primaer { background: var(--blau); color: #fff; border-color: var(--blau); }
 
 .inhalt { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 1rem; display: grid; gap: 1rem; align-content: start; }
@@ -61,4 +97,6 @@ h2 { font-size: 1rem; }
   .kopf { gap: .5rem; }
   .kopf h1 { font-size: 1rem; }
   .app-raster { grid-template-columns: 1fr; }
+  .knopf-start { padding: .4rem .55rem; }
+  .nur-breit { display: none; }
 }
