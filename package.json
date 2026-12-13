@@ -1,0 +1,17 @@
+{
+  "name": "tz-app-startseite",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Startseite mit allen TZ-Apps – listet die tz-app-* Repositories von lukas2138 automatisch auf.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

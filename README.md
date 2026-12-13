@@ -1,0 +1,58 @@
+# TZ-App – Startseite
+
+Übersichtsseite für alle TZ-Apps. Gestaltung wie [tz-app-schadenkonten](https://github.com/lukas2138/tz-app-schadenkonten).
+
+**Aufruf:** https://lukas2138.github.io/tz-app-startseite/
+
+## Funktionsweise
+
+- Beim Aufruf fragt die Seite die öffentliche GitHub-API ab
+  (`https://api.github.com/users/lukas2138/repos`) und zeigt jedes Repository,
+  dessen Name mit **`tz-app-`** beginnt, als Kachel an.
+- Neue Apps erscheinen dadurch **automatisch** – Repository `tz-app-…` anlegen, Inhalt pushen,
+  GitHub Pages einschalten.
+- Nicht angezeigt werden: diese Startseite selbst, leere Repositories, Forks, archivierte Repositories.
+- „App öffnen“ führt auf die GitHub-Pages-Adresse (oder auf die unter *About → Website* eingetragene Adresse).
+  Ohne GitHub Pages zeigt die Kachel „noch nicht veröffentlicht“ und nur den Quellcode-Link.
+- Als Symbol wird `icons/icon.svg` der jeweiligen App verwendet, sonst ein Kreis mit Anfangsbuchstaben.
+- Die Beschreibung kommt aus der Repository-Beschreibung (*About*) oder aus `src/apps.ts`.
+- Ist GitHub nicht erreichbar (z. B. Abfragegrenze von 60/Stunde ohne Anmeldung), werden die
+  in `src/apps.ts` unter `BEKANNT` eingetragenen Apps angezeigt. Die Antwort wird 10 Minuten
+  im Browser (sessionStorage) zwischengespeichert.
+
+## Anpassen
+
+In `src/apps.ts`:
+
+| Einstellung | Bedeutung |
+|---|---|
+| `ZUSATZ` | Titel/Beschreibung je Repository festlegen, oder mit `anzeigen: false` ausblenden |
+| `BEKANNT` | Apps, die ohne GitHub-Abfrage angezeigt werden (Rückfall) |
+| `AUSGESCHLOSSEN` | Repositories, die nie angezeigt werden |
+
+## Aufbau
+
+TypeScript (strict) mit [Vite](https://vite.dev/). GitHub Actions baut bei jedem Push auf `main`
+und veröffentlicht `dist/` auf GitHub Pages (`.github/workflows/pages.yml`).
+In den Repository-Einstellungen muss unter *Settings → Pages → Source* „GitHub Actions“ gewählt sein.
+
+| Pfad | Inhalt |
+|---|---|
+| `index.html`, `src/style.css` | Oberfläche |
+| `src/main.ts` | Kacheln erzeugen |
+| `src/github.ts` | Repositories von GitHub laden, filtern, zwischenspeichern |
+| `src/apps.ts` | Einstellungen, feste Angaben, Rückfall-Liste |
+
+### Entwickeln
+
+```bash
+npm ci
+npm run dev        # Entwicklungsserver
+npm run typecheck  # nur Typprüfung
+npm run build      # Typprüfung + Build nach dist/
+npm run preview    # gebaute Fassung lokal ansehen
+```
+
+## Lizenzen
+
+- Roboto Slab: über Fontsource (`src/assets/fonts/LICENSE-RobotoSlab.txt`)

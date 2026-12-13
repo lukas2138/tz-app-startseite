@@ -1,0 +1,69 @@
+// Einstellungen der Startseite und bekannte Apps.
+
+/** GitHub-Konto, dessen Repositories durchsucht werden. */
+export const GITHUB_NUTZER = 'lukas2138';
+/** Nur Repositories mit diesem Namensanfang gelten als App. */
+export const PRAEFIX = 'tz-app-';
+/** Diese Repositories werden nicht als App angezeigt. */
+export const AUSGESCHLOSSEN: readonly string[] = ['tz-app-startseite'];
+
+export interface App {
+  /** Repository-Name, z. B. „tz-app-schadenkonten“ */
+  repo: string;
+  titel: string;
+  beschreibung: string;
+  /** Adresse der laufenden App (GitHub Pages), null wenn (noch) nicht veröffentlicht */
+  url: string | null;
+  quellcode: string;
+  /** ISO-Datum der letzten Änderung, falls bekannt */
+  aktualisiert: string | null;
+}
+
+/**
+ * Feste Angaben je Repository. Sie ergänzen bzw. überschreiben die Daten von GitHub
+ * und dienen als Rückfall, wenn GitHub nicht erreichbar ist.
+ */
+export interface Zusatz {
+  titel?: string;
+  beschreibung?: string;
+  /** false = Repository nicht auf der Startseite zeigen */
+  anzeigen?: boolean;
+}
+
+export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
+  'tz-app-schadenkonten': {
+    titel: 'Schadenkonten',
+    beschreibung:
+      'Schadenkonten (Lagekarte, A4) mit taktischen Zeichen erstellen – mit PDF-Export, Druck, Link & QR-Code. Daten bleiben lokal im Browser.',
+  },
+};
+
+/** Apps, die ohne GitHub-Abfrage angezeigt werden (Rückfall). */
+export const BEKANNT: readonly string[] = ['tz-app-schadenkonten'];
+
+export const pagesUrl = (repo: string): string => `https://${GITHUB_NUTZER}.github.io/${repo}/`;
+export const repoUrl = (repo: string): string => `https://github.com/${GITHUB_NUTZER}/${repo}`;
+
+/** „tz-app-einsatz-tagebuch“ → „Einsatz Tagebuch“ */
+export function titelAusName(repo: string): string {
+  const rest = repo.startsWith(PRAEFIX) ? repo.slice(PRAEFIX.length) : repo;
+  return rest
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+}
+
+export function bekannteApps(): App[] {
+  return BEKANNT.map((repo) => {
+    const z = ZUSATZ[repo] ?? {};
+    return {
+      repo,
+      titel: z.titel ?? titelAusName(repo),
+      beschreibung: z.beschreibung ?? '',
+      url: pagesUrl(repo),
+      quellcode: repoUrl(repo),
+      aktualisiert: null,
+    };
+  });
+}

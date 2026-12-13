@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TZ-App – Übersicht</title>
+  <meta name="description" content="Übersicht aller TZ-Apps – alles läuft im Browser, kein Login, kein Server.">
+  <meta name="theme-color" content="#003399">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <header class="kopf">
+    <h1>TZ-App</h1>
+    <span class="kopf-hinweis">Übersicht aller Apps</span>
+  </header>
+
+  <main class="inhalt">
+    <section class="karte einleitung">
+      <h2>Apps</h2>
+      <p class="hinweis">Alle Apps laufen direkt im Browser – kein Login, kein Server. Daten bleiben lokal auf dem jeweiligen Gerät.</p>
+      <p class="warnung" id="hinweis" hidden></p>
+    </section>
+
+    <div class="app-raster" id="apps" aria-live="polite"></div>
+  </main>
+
+  <footer class="fuss">
+    <a href="https://github.com/lukas2138/tz-app-startseite" target="_blank" rel="noopener">Quellcode der Startseite</a> ·
+    <a href="https://github.com/lukas2138?tab=repositories&amp;q=tz-app" target="_blank" rel="noopener">Alle tz-app-Repositories</a>
+  </footer>
+</body>
+</html>
