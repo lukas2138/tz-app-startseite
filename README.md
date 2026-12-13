@@ -13,6 +13,9 @@
   GitHub Pages einschalten.
 - Nicht angezeigt werden: diese Startseite selbst, `tz-app-kern` (nur zentrale Daten für andere Apps),
   leere Repositories, Forks, archivierte Repositories.
+- Die in `src/apps.ts` unter `BEKANNT` eingetragenen Apps werden **immer** angezeigt – GitHub ergänzt nur
+  weitere Apps und aktuelle Angaben. (GitHub meldet die Größe frisch angelegter Repositories teils noch als 0,
+  daher gilt ein Repository mit GitHub Pages immer als nicht leer.)
 - „App öffnen“ führt auf die GitHub-Pages-Adresse (oder auf die unter *About → Website* eingetragene Adresse).
   Ohne GitHub Pages zeigt die Kachel „noch nicht veröffentlicht“.
 - Als Symbol wird `icons/icon.svg` der jeweiligen App verwendet, sonst ein Kreis mit Anfangsbuchstaben.
