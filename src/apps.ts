@@ -38,10 +38,15 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
     beschreibung:
       'Schadenkonten (Lagekarte, A4) mit taktischen Zeichen erstellen – mit PDF-Export, Druck, Link & QR-Code. Daten bleiben lokal im Browser.',
   },
+  'tz-app-abstuetzen': {
+    titel: 'Abstützungen',
+    beschreibung:
+      'Abstützungen bei Gebäudeschäden berechnen: Lasten, Nachweise nach EC5 und Praxishandbuch, Montageplan mit Maßen, Winkeln, Bohrungen und Materialliste. Auch offline nutzbar.',
+  },
 };
 
 /** Apps, die ohne GitHub-Abfrage angezeigt werden (Rückfall). */
-export const BEKANNT: readonly string[] = ['tz-app-schadenkonten'];
+export const BEKANNT: readonly string[] = ['tz-app-abstuetzen', 'tz-app-schadenkonten'];
 
 export const pagesUrl = (repo: string): string => `https://${GITHUB_NUTZER}.github.io/${repo}/`;
 
