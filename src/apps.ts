@@ -38,6 +38,11 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
     beschreibung:
       'Schadenkonten (Lagekarte, A4) mit taktischen Zeichen erstellen – mit PDF-Export, Druck, Link & QR-Code. Daten bleiben lokal im Browser.',
   },
+  'tz-app-einsatztagebuch': {
+    titel: 'Einsatztagebuch',
+    beschreibung:
+      'Einsatztagebuch (ETB) nach Vorlage führen – unveränderliche Einträge, Korrekturen, Anlagen, Übergabe mit Unterschrift, PDF, Link & QR-Code. Daten bleiben lokal im Browser.',
+  },
   'tz-app-abstuetzen': {
     titel: 'Abstützungen',
     beschreibung:
@@ -46,7 +51,7 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
 };
 
 /** Apps, die ohne GitHub-Abfrage angezeigt werden (Rückfall). */
-export const BEKANNT: readonly string[] = ['tz-app-abstuetzen', 'tz-app-schadenkonten'];
+export const BEKANNT: readonly string[] = ['tz-app-abstuetzen', 'tz-app-einsatztagebuch', 'tz-app-schadenkonten'];
 
 export const pagesUrl = (repo: string): string => `https://${GITHUB_NUTZER}.github.io/${repo}/`;
 
