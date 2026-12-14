@@ -63,6 +63,11 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
     beschreibung:
       'Funkgeräte (HRT) und Zubehör überwachen – Zuordnung zu Einheiten, Verlastung, Prüftermine, Programmierung mit Verlauf; PDF, Excel, Link & QR-Code. Daten lokal im Browser, optional im Ordner auf dem PC.',
   },
+  'tz-app-dme': {
+    titel: 'DME',
+    beschreibung:
+      'Digitale Meldeempfänger (DME) überwachen – Verteilung an Gruppen und Helfer, nicht vergebene DME, Zuordnung im THWin, RIC-Programmierung mit Verlauf; PDF, Excel, Link & QR-Code. Daten lokal im Browser, optional im Ordner auf dem PC.',
+  },
   'tz-app-abstuetzen': {
     titel: 'Abstützungen',
     beschreibung:
@@ -71,7 +76,7 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
 };
 
 /** Apps, die ohne GitHub-Abfrage angezeigt werden (Rückfall). */
-export const BEKANNT: readonly string[] = ['tz-app-abstuetzen', 'tz-app-atemschutzprueftermine', 'tz-app-atemschutzueberwachung', 'tz-app-einsatztagebuch', 'tz-app-funkgeraete', 'tz-app-meldung', 'tz-app-schadenkonten'];
+export const BEKANNT: readonly string[] = ['tz-app-abstuetzen', 'tz-app-atemschutzprueftermine', 'tz-app-atemschutzueberwachung', 'tz-app-dme', 'tz-app-einsatztagebuch', 'tz-app-funkgeraete', 'tz-app-meldung', 'tz-app-schadenkonten'];
 
 export const pagesUrl = (repo: string): string => `https://${GITHUB_NUTZER}.github.io/${repo}/`;
 
