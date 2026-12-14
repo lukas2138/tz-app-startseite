@@ -58,6 +58,11 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
     beschreibung:
       'Prüftermine der Atemschutzausstattung überwachen (Regelprüfung, 6-Jahres-Revision, Filter, TÜV) – Übersicht je Einheit, PDF, Excel, Link & QR-Code. Daten lokal im Browser, optional im Ordner auf dem PC.',
   },
+  'tz-app-funkgeraete': {
+    titel: 'Funkgeräte',
+    beschreibung:
+      'Funkgeräte (HRT) und Zubehör überwachen – Zuordnung zu Einheiten, Verlastung, Prüftermine, Programmierung mit Verlauf; PDF, Excel, Link & QR-Code. Daten lokal im Browser, optional im Ordner auf dem PC.',
+  },
   'tz-app-abstuetzen': {
     titel: 'Abstützungen',
     beschreibung:
@@ -66,7 +71,7 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
 };
 
 /** Apps, die ohne GitHub-Abfrage angezeigt werden (Rückfall). */
-export const BEKANNT: readonly string[] = ['tz-app-abstuetzen', 'tz-app-atemschutzprueftermine', 'tz-app-atemschutzueberwachung', 'tz-app-einsatztagebuch', 'tz-app-meldung', 'tz-app-schadenkonten'];
+export const BEKANNT: readonly string[] = ['tz-app-abstuetzen', 'tz-app-atemschutzprueftermine', 'tz-app-atemschutzueberwachung', 'tz-app-einsatztagebuch', 'tz-app-funkgeraete', 'tz-app-meldung', 'tz-app-schadenkonten'];
 
 export const pagesUrl = (repo: string): string => `https://${GITHUB_NUTZER}.github.io/${repo}/`;
 
