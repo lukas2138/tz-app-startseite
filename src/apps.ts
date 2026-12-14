@@ -53,6 +53,11 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
     beschreibung:
       'Atemschutzüberwachung nach THW-DV 7 (Formblatt Anlage 5) – Trupps mit Laufzeit und Erinnerung überwachen, PDF teilen, Link & QR-Code, Übergabe als Anlage ins Einsatztagebuch. Daten bleiben lokal im Browser.',
   },
+  'tz-app-atemschutzprueftermine': {
+    titel: 'Atemschutz-Prüftermine',
+    beschreibung:
+      'Prüftermine der Atemschutzausstattung überwachen (Regelprüfung, 6-Jahres-Revision, Filter, TÜV) – Übersicht je Einheit, PDF, Excel, Link & QR-Code. Daten lokal im Browser, optional im Ordner auf dem PC.',
+  },
   'tz-app-abstuetzen': {
     titel: 'Abstützungen',
     beschreibung:
@@ -61,7 +66,7 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
 };
 
 /** Apps, die ohne GitHub-Abfrage angezeigt werden (Rückfall). */
-export const BEKANNT: readonly string[] = ['tz-app-abstuetzen', 'tz-app-atemschutzueberwachung', 'tz-app-einsatztagebuch', 'tz-app-meldung', 'tz-app-schadenkonten'];
+export const BEKANNT: readonly string[] = ['tz-app-abstuetzen', 'tz-app-atemschutzprueftermine', 'tz-app-atemschutzueberwachung', 'tz-app-einsatztagebuch', 'tz-app-meldung', 'tz-app-schadenkonten'];
 
 export const pagesUrl = (repo: string): string => `https://${GITHUB_NUTZER}.github.io/${repo}/`;
 
