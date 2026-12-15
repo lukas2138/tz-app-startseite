@@ -43,6 +43,11 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
     beschreibung:
       'Einsatztagebuch (ETB) nach Vorlage führen – unveränderliche Einträge, Korrekturen, Anlagen, Übergabe mit Unterschrift, PDF, Link & QR-Code. Daten bleiben lokal im Browser.',
   },
+  'tz-app-einsatzauftrag': {
+    titel: 'Einsatzauftrag',
+    beschreibung:
+      'Einsatzauftrag (Fb Fü 3) ausfüllen – Live-Vorschau, PDF möglichst auf einer A4-Seite, Link & QR-Code, viele Aufträge aus Excel oder CSV. Daten bleiben lokal im Browser.',
+  },
   'tz-app-meldung': {
     titel: 'Meldung',
     beschreibung:
@@ -76,7 +81,7 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
 };
 
 /** Apps, die ohne GitHub-Abfrage angezeigt werden (Rückfall). */
-export const BEKANNT: readonly string[] = ['tz-app-abstuetzen', 'tz-app-atemschutzprueftermine', 'tz-app-atemschutzueberwachung', 'tz-app-dme', 'tz-app-einsatztagebuch', 'tz-app-funkgeraete', 'tz-app-meldung', 'tz-app-schadenkonten'];
+export const BEKANNT: readonly string[] = ['tz-app-abstuetzen', 'tz-app-atemschutzprueftermine', 'tz-app-atemschutzueberwachung', 'tz-app-dme', 'tz-app-einsatzauftrag', 'tz-app-einsatztagebuch', 'tz-app-funkgeraete', 'tz-app-meldung', 'tz-app-schadenkonten'];
 
 export const pagesUrl = (repo: string): string => `https://${GITHUB_NUTZER}.github.io/${repo}/`;
 
