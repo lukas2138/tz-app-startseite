@@ -91,6 +91,7 @@ function zuApp(r: GithubRepo): App {
     // Bekannte Apps sind veröffentlicht, auch wenn GitHub `has_pages` (noch) nicht meldet.
     url: homepage ? homepage : r.has_pages || bekannt ? pagesUrl(r.name) : null,
     aktualisiert: r.pushed_at,
+    gruppe: z.gruppe ?? null,
   };
 }
 
@@ -98,7 +99,7 @@ function zuApp(r: GithubRepo): App {
  * Lädt alle tz-app-* Repositories von GitHub und ergänzt die bekannten Apps.
  * Bekannte Apps (BEKANNT) werden immer angezeigt – GitHub liefert nur zusätzliche Apps
  * und aktuelle Angaben (Datum, Adresse), kann aber keine bekannte App ausblenden.
- * Sortierung: Apps mit veröffentlichter Seite zuerst, dann alphabetisch.
+ * Sortierung: alphabetisch nach Titel (die Gruppierung übernimmt main.ts).
  */
 export async function appsLaden(): Promise<App[]> {
   const repos = await reposLaden();
@@ -111,5 +112,5 @@ export async function appsLaden(): Promise<App[]> {
     if (!vonGithub.has(app.repo)) vonGithub.set(app.repo, app);
   }
   return [...vonGithub.values()]
-    .sort((a, b) => Number(b.url !== null) - Number(a.url !== null) || a.titel.localeCompare(b.titel, 'de'));
+    .sort((a, b) => a.titel.localeCompare(b.titel, 'de'));
 }

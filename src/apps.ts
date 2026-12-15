@@ -10,6 +10,15 @@ export const PRAEFIX = 'tz-app-';
  */
 export const AUSGESCHLOSSEN: readonly string[] = ['tz-app-startseite', 'tz-app-kern'];
 
+/** Gruppen nach Verwendung, in dieser Reihenfolge auf der Startseite. */
+export type Gruppe = 'einsatz' | 'geraetschaften';
+export const GRUPPEN: readonly { id: Gruppe; titel: string }[] = [
+  { id: 'einsatz', titel: 'Einsatz' },
+  { id: 'geraetschaften', titel: 'Gerätschaften' },
+];
+/** Überschrift für Apps ohne zugeordnete Gruppe (z. B. neu angelegte Repositories). */
+export const OHNE_GRUPPE_TITEL = 'Weitere Apps';
+
 export interface App {
   /** Repository-Name, z. B. „tz-app-schadenkonten“ */
   repo: string;
@@ -19,6 +28,8 @@ export interface App {
   url: string | null;
   /** ISO-Datum der letzten Änderung, falls bekannt */
   aktualisiert: string | null;
+  /** Gruppe nach Verwendung, null = keine Gruppe zugeordnet */
+  gruppe: Gruppe | null;
 }
 
 /**
@@ -28,52 +39,63 @@ export interface App {
 export interface Zusatz {
   titel?: string;
   beschreibung?: string;
+  /** Gruppe nach Verwendung (Überschrift auf der Startseite) */
+  gruppe?: Gruppe;
   /** false = Repository nicht auf der Startseite zeigen */
   anzeigen?: boolean;
 }
 
 export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
   'tz-app-schadenkonten': {
+    gruppe: 'einsatz',
     titel: 'Schadenkonten',
     beschreibung:
       'Schadenkonten (Lagekarte, A4) mit taktischen Zeichen erstellen – mit PDF-Export, Druck, Link & QR-Code. Daten bleiben lokal im Browser.',
   },
   'tz-app-einsatztagebuch': {
+    gruppe: 'einsatz',
     titel: 'Einsatztagebuch',
     beschreibung:
       'Einsatztagebuch (ETB) nach Vorlage führen – unveränderliche Einträge, Korrekturen, Anlagen, Übergabe mit Unterschrift, PDF, Link & QR-Code. Daten bleiben lokal im Browser.',
   },
   'tz-app-einsatzauftrag': {
+    gruppe: 'einsatz',
     titel: 'Einsatzauftrag',
     beschreibung:
       'Einsatzauftrag (Fb Fü 3) ausfüllen – Live-Vorschau, PDF möglichst auf einer A4-Seite, Link & QR-Code, viele Aufträge aus Excel oder CSV. Daten bleiben lokal im Browser.',
   },
   'tz-app-meldung': {
+    gruppe: 'einsatz',
     titel: 'Meldung',
     beschreibung:
       'Allgemeiner Meldevordruck (Fb Fü 1) – Meldungen absenden und empfangen, PDF (A5) teilen, Link & QR-Code, Übergabe als Anlage ins Einsatztagebuch. Daten bleiben lokal im Browser.',
   },
   'tz-app-atemschutzueberwachung': {
+    gruppe: 'einsatz',
     titel: 'Atemschutzüberwachung',
     beschreibung:
       'Atemschutzüberwachung nach THW-DV 7 (Formblatt Anlage 5) – Trupps mit Laufzeit und Erinnerung überwachen, PDF teilen, Link & QR-Code, Übergabe als Anlage ins Einsatztagebuch. Daten bleiben lokal im Browser.',
   },
   'tz-app-atemschutzprueftermine': {
+    gruppe: 'geraetschaften',
     titel: 'Atemschutz-Prüftermine',
     beschreibung:
       'Prüftermine der Atemschutzausstattung überwachen (Regelprüfung, 6-Jahres-Revision, Filter, TÜV) – Übersicht je Einheit, PDF, Excel, Link & QR-Code. Daten lokal im Browser, optional im Ordner auf dem PC.',
   },
   'tz-app-funkgeraete': {
+    gruppe: 'geraetschaften',
     titel: 'Funkgeräte',
     beschreibung:
       'Funkgeräte (HRT) und Zubehör überwachen – Zuordnung zu Einheiten, Verlastung, Prüftermine, Programmierung mit Verlauf; PDF, Excel, Link & QR-Code. Daten lokal im Browser, optional im Ordner auf dem PC.',
   },
   'tz-app-dme': {
+    gruppe: 'geraetschaften',
     titel: 'DME',
     beschreibung:
       'Digitale Meldeempfänger (DME) überwachen – Verteilung an Gruppen und Helfer, nicht vergebene DME, Zuordnung im THWin, RIC-Programmierung mit Verlauf; PDF, Excel, Link & QR-Code. Daten lokal im Browser, optional im Ordner auf dem PC.',
   },
   'tz-app-abstuetzen': {
+    gruppe: 'einsatz',
     titel: 'Abstützungen',
     beschreibung:
       'Abstützungen bei Gebäudeschäden berechnen: Lasten, Nachweise nach EC5 und Praxishandbuch, Montageplan mit Maßen, Winkeln, Bohrungen und Materialliste. Auch offline nutzbar.',
@@ -104,6 +126,7 @@ export function bekannteApps(): App[] {
       beschreibung: z.beschreibung ?? '',
       url: pagesUrl(repo),
       aktualisiert: null,
+      gruppe: z.gruppe ?? null,
     };
   });
 }

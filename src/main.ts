@@ -1,6 +1,6 @@
 import './style.css';
 import './thema';
-import { bekannteApps, type App } from './apps';
+import { GRUPPEN, OHNE_GRUPPE_TITEL, bekannteApps, type App } from './apps';
 import { appsLaden } from './github';
 
 function $<T extends Element = HTMLElement>(sel: string): T {
@@ -75,11 +75,29 @@ function appKarte(app: App): HTMLElement {
   return karte;
 }
 
+/** Eine Gruppe mit Überschrift und Kachelraster */
+function gruppeAbschnitt(titel: string, apps: App[]): HTMLElement {
+  const abschnitt = el('section', 'gruppe');
+  const raster = el('div', 'app-raster');
+  raster.append(...apps.map(appKarte));
+  abschnitt.append(el('h2', 'gruppe-titel', titel), raster);
+  return abschnitt;
+}
+
+/** Apps nach Verwendung gruppiert anzeigen (Reihenfolge laut GRUPPEN), innerhalb der Gruppe alphabetisch. */
 function zeigen(apps: App[]): void {
-  const raster = $('#apps');
-  raster.replaceChildren(...apps.map(appKarte));
+  const ziel = $('#apps');
+  const sortiert = [...apps].sort((a, b) => a.titel.localeCompare(b.titel, 'de'));
+  const abschnitte: HTMLElement[] = [];
+  for (const g of GRUPPEN) {
+    const inGruppe = sortiert.filter((a) => a.gruppe === g.id);
+    if (inGruppe.length > 0) abschnitte.push(gruppeAbschnitt(g.titel, inGruppe));
+  }
+  const ohne = sortiert.filter((a) => a.gruppe === null);
+  if (ohne.length > 0) abschnitte.push(gruppeAbschnitt(OHNE_GRUPPE_TITEL, ohne));
+  ziel.replaceChildren(...abschnitte);
   if (apps.length === 0) {
-    raster.append(el('p', 'leer', 'Keine Apps gefunden.'));
+    ziel.append(el('p', 'leer', 'Keine Apps gefunden.'));
   }
 }
 

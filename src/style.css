@@ -73,6 +73,9 @@ h2 { font-size: 1rem; }
 .warnung { color: var(--rot); font-size: .85rem; margin: .5rem 0 0; }
 .leer { color: var(--grau); }
 
+.gruppen { display: grid; gap: 1.4rem; }
+.gruppe { display: grid; gap: .6rem; }
+.gruppe-titel { font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--grau); padding-bottom: .3rem; border-bottom: 1px solid var(--linie); }
 .app-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
 .app { display: flex; flex-direction: column; gap: .7rem; border: 1px solid transparent; transition: border-color .15s; }
 .app:hover { border-color: var(--linie); }
