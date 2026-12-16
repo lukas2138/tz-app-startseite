@@ -76,6 +76,12 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
     beschreibung:
       'Memos nach Vorlage schreiben und weitergeben – fortlaufende Nummer, PDF (A5 quer), Link & QR-Code; Übergabe an die Lagekarte vorbereitet. Daten bleiben lokal im Browser.',
   },
+  'tz-app-kraefteuebersicht': {
+    gruppe: 'einsatz',
+    titel: 'Kräfteübersicht',
+    beschreibung:
+      'Kräfteübersicht mit taktischen Zeichen führen – Angefordert, Auf dem Marsch, Einsatzstelle; Stärken und Zeitpunkte, PDF (A4), Link & QR-Code; Übergabe an die Lagekarte vorbereitet. Daten bleiben lokal im Browser.',
+  },
   'tz-app-atemschutzueberwachung': {
     gruppe: 'einsatz',
     titel: 'Atemschutzüberwachung',
@@ -109,7 +115,7 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
 };
 
 /** Apps, die ohne GitHub-Abfrage angezeigt werden (Rückfall). */
-export const BEKANNT: readonly string[] = ['tz-app-abstuetzen', 'tz-app-atemschutzprueftermine', 'tz-app-atemschutzueberwachung', 'tz-app-dme', 'tz-app-einsatzauftrag', 'tz-app-einsatztagebuch', 'tz-app-funkgeraete', 'tz-app-meldung', 'tz-app-memo', 'tz-app-schadenkonten'];
+export const BEKANNT: readonly string[] = ['tz-app-abstuetzen', 'tz-app-atemschutzprueftermine', 'tz-app-atemschutzueberwachung', 'tz-app-dme', 'tz-app-einsatzauftrag', 'tz-app-einsatztagebuch', 'tz-app-funkgeraete', 'tz-app-kraefteuebersicht', 'tz-app-meldung', 'tz-app-memo', 'tz-app-schadenkonten'];
 
 export const pagesUrl = (repo: string): string => `https://${GITHUB_NUTZER}.github.io/${repo}/`;
 
