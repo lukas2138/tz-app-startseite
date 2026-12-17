@@ -92,7 +92,7 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
     gruppe: 'einsatz',
     titel: 'Kräfteübersicht',
     beschreibung:
-      'Kräfteübersicht mit taktischen Zeichen führen – Angefordert, Auf dem Marsch, Einsatzstelle; Stärken und Zeitpunkte, PDF (A4), Link & QR-Code; Übergabe an die Lagekarte vorbereitet. Daten bleiben lokal im Browser.',
+      'Kräfteübersicht mit taktischen Zeichen führen – Angefordert, Auf dem Marsch, Einsatzstelle; Stärken und Zeitpunkte, PDF (A4), Link & QR-Code; Übergabe an die Lagekarte. Daten bleiben lokal im Browser.',
   },
   'tz-app-atemschutzueberwachung': {
     gruppe: 'einsatz',
