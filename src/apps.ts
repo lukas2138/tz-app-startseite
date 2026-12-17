@@ -50,7 +50,7 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
     gruppe: 'einsatz',
     titel: 'Schadenkonten',
     beschreibung:
-      'Schadenkonten (Lagekarte, A4) mit taktischen Zeichen erstellen – mit PDF-Export, Druck, Link & QR-Code. Daten bleiben lokal im Browser.',
+      'Schadenkonten (Lagekarte, A4) mit taktischen Zeichen erstellen – mit PDF-Export, Druck, Link & QR-Code; Übergabe an die Lagekarte. Daten bleiben lokal im Browser.',
   },
   'tz-app-einsatztagebuch': {
     gruppe: 'einsatz',
@@ -86,7 +86,7 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
     gruppe: 'einsatz',
     titel: 'Führungsharke',
     beschreibung:
-      'Führungsharke mit taktischen Zeichen erstellen – Führungsstellen und Einheiten unterstellen, Funk und Erreichbarkeit, Einheiten aus der Kräfteübersicht übernehmen, PDF (A4), Link & QR-Code; Übergabe an die Lagekarte vorbereitet. Daten bleiben lokal im Browser.',
+      'Führungsharke mit taktischen Zeichen erstellen – Führungsstellen und Einheiten unterstellen, Funk und Erreichbarkeit, Einheiten aus der Kräfteübersicht übernehmen, PDF (A4), Link & QR-Code; Übergabe an die Lagekarte. Daten bleiben lokal im Browser.',
   },
   'tz-app-kraefteuebersicht': {
     gruppe: 'einsatz',
