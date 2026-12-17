@@ -80,7 +80,7 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
     gruppe: 'einsatz',
     titel: 'Memo',
     beschreibung:
-      'Memos nach Vorlage schreiben und weitergeben – fortlaufende Nummer, PDF (A5 quer), Link & QR-Code; Übergabe an die Lagekarte vorbereitet. Daten bleiben lokal im Browser.',
+      'Memos nach Vorlage schreiben und weitergeben – fortlaufende Nummer, PDF (A5 quer), Link & QR-Code; Übergabe an die Lagekarte. Daten bleiben lokal im Browser.',
   },
   'tz-app-fuehrungsharke': {
     gruppe: 'einsatz',
