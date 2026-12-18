@@ -31,6 +31,8 @@ gekennzeichnet als „extern“ mit Anbieter; ihr Symbol wird nicht von der frem
 
 - **Erfassungsbogen** – <https://erfassungsbogen.app> (Johannes Rudolph, [wattnpapa/erfassungsbogen](https://github.com/wattnpapa/erfassungsbogen)).
   PDFs des Bogens lassen sich im Einsatztagebuch („⤓ Erfassungsbogen übernehmen“) und in der Kräfteübersicht („⤒ Erfassungsbogen einlesen“) einlesen.
+- **Meldekopf** – <https://meldekopf.erfassungsbogen.app> (Johannes Rudolph, [wattnpapa/meldekopf](https://github.com/wattnpapa/meldekopf)).
+  Sammelt die Bögen des Erfassungsbogens am Meldekopf bzw. im Bereitstellungsraum. Die Sammel-PDF lässt sich im Einsatztagebuch („⤓ Meldekopf übernehmen“) einlesen.
 
 ## Darstellung hell/dunkel
 

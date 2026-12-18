@@ -143,6 +143,16 @@ export const EXTERNE_APPS: readonly App[] = [
     gruppe: 'einsatz',
     extern: 'Johannes Rudolph (wattnpapa/erfassungsbogen)',
   },
+  {
+    repo: 'meldekopf.erfassungsbogen.app',
+    titel: 'Meldekopf',
+    beschreibung:
+      'Eintreffende Einheiten am Meldekopf, im Bereitstellungsraum oder in der kleinen Führungsstelle erfassen, zählen und weitermelden – Bögen des Erfassungsbogens einlesen, Stärke und Sofortbedarf summieren, Lagemonitor. Die Sammel-PDF lässt sich im Einsatztagebuch einlesen.',
+    url: 'https://meldekopf.erfassungsbogen.app/',
+    aktualisiert: null,
+    gruppe: 'einsatz',
+    extern: 'Johannes Rudolph (wattnpapa/meldekopf)',
+  },
 ];
 
 /** Apps, die ohne GitHub-Abfrage angezeigt werden (Rückfall). */
