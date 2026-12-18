@@ -24,6 +24,14 @@
   in `src/apps.ts` unter `BEKANNT` eingetragenen Apps angezeigt. Die Antwort wird 10 Minuten
   im Browser (sessionStorage) zwischengespeichert.
 
+## Externe Apps
+
+In `src/apps.ts` unter `EXTERNE_APPS` stehen Apps, die keine TZ-Apps sind, aber mit ihnen genutzt werden. Sie erscheinen immer,
+gekennzeichnet als „extern“ mit Anbieter; ihr Symbol wird nicht von der fremden Adresse geladen.
+
+- **Erfassungsbogen** – <https://erfassungsbogen.app> (Johannes Rudolph, [wattnpapa/erfassungsbogen](https://github.com/wattnpapa/erfassungsbogen)).
+  PDFs des Bogens lassen sich im Einsatztagebuch („⤓ Erfassungsbogen übernehmen“) und in der Kräfteübersicht („⤒ Erfassungsbogen einlesen“) einlesen.
+
 ## Darstellung hell/dunkel
 
 Umschalter oben rechts: **Automatisch** (Systemeinstellung des Browsers, Standard) → **Hell** → **Dunkel**.

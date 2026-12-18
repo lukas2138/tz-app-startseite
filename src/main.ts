@@ -1,6 +1,6 @@
 import './style.css';
 import './thema';
-import { GRUPPEN, OHNE_GRUPPE_TITEL, bekannteApps, type App } from './apps';
+import { EXTERNE_APPS, GRUPPEN, OHNE_GRUPPE_TITEL, bekannteApps, type App } from './apps';
 import { appsLaden } from './github';
 
 function $<T extends Element = HTMLElement>(sel: string): T {
@@ -25,7 +25,7 @@ const datumFormat = new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: '2
 function symbol(app: App): HTMLElement {
   const rahmen = el('div', 'app-symbol');
   const kuerzel = el('span', 'kreis', app.titel.charAt(0).toUpperCase());
-  if (app.url) {
+  if (app.url && !app.extern) {
     const img = el('img');
     img.alt = '';
     img.loading = 'lazy';
@@ -53,9 +53,14 @@ function appKarte(app: App): HTMLElement {
   const titel = el('div', 'app-titel');
   titel.append(el('h2', undefined, app.titel), el('small', undefined, app.repo));
   kopf.append(symbol(app), titel);
+  if (app.extern) {
+    karte.classList.add('extern');
+    kopf.append(el('span', 'marke', 'extern'));
+  }
 
   const text = el('p', 'app-text', app.beschreibung || 'Noch keine Beschreibung hinterlegt.');
   if (!app.beschreibung) text.classList.add('leer');
+  const anbieter = app.extern ? el('p', 'app-datum', `Keine TZ-App. Anbieter: ${app.extern}. Dort gelten dessen Datenschutzhinweise.`) : null;
 
   const fuss = el('div', 'aktionen');
   if (app.url) {
@@ -65,6 +70,7 @@ function appKarte(app: App): HTMLElement {
   }
 
   karte.append(kopf, text, fuss);
+  if (anbieter) karte.append(anbieter);
 
   if (app.aktualisiert) {
     const d = new Date(app.aktualisiert);
@@ -87,7 +93,7 @@ function gruppeAbschnitt(titel: string, apps: App[]): HTMLElement {
 /** Apps nach Verwendung gruppiert anzeigen (Reihenfolge laut GRUPPEN), innerhalb der Gruppe alphabetisch. */
 function zeigen(apps: App[]): void {
   const ziel = $('#apps');
-  const sortiert = [...apps].sort((a, b) => a.titel.localeCompare(b.titel, 'de'));
+  const sortiert = [...apps, ...EXTERNE_APPS].sort((a, b) => a.titel.localeCompare(b.titel, 'de'));
   const abschnitte: HTMLElement[] = [];
   for (const g of GRUPPEN) {
     const inGruppe = sortiert.filter((a) => a.gruppe === g.id);

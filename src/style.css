@@ -103,3 +103,4 @@ h2 { font-size: 1rem; }
   .knopf-start { padding: .4rem .55rem; }
   .nur-breit { display: none; }
 }
+.app.extern .app-kopf .marke { margin-left: auto; padding: .15rem .5rem; }
