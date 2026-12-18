@@ -30,6 +30,8 @@ export interface App {
   aktualisiert: string | null;
   /** Gruppe nach Verwendung, null = keine Gruppe zugeordnet */
   gruppe: Gruppe | null;
+  /** Nur bei externen Apps (keine TZ-App): Anbieter, wird auf der Kachel genannt */
+  extern?: string;
 }
 
 /**
@@ -125,6 +127,23 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
       'Abstützungen bei Gebäudeschäden berechnen: Lasten, Nachweise nach EC5 und Praxishandbuch, Montageplan mit Maßen, Winkeln, Bohrungen und Materialliste. Auch offline nutzbar.',
   },
 };
+
+/**
+ * Externe Apps, die keine TZ-Apps sind, aber mit ihnen zusammen genutzt werden (Issue #16). Sie stehen immer auf der Startseite,
+ * als „Externe App“ gekennzeichnet. Für ihr Symbol wird nichts von fremden Adressen geladen.
+ */
+export const EXTERNE_APPS: readonly App[] = [
+  {
+    repo: 'erfassungsbogen.app',
+    titel: 'Erfassungsbogen',
+    beschreibung:
+      'Einheiten-Erfassungsbogen für die Stärkemeldung eintreffender Einheiten – ausfüllen, als PDF drucken, Daten im QR-Code. Die PDF lässt sich im Einsatztagebuch und in der Kräfteübersicht einlesen.',
+    url: 'https://erfassungsbogen.app/',
+    aktualisiert: null,
+    gruppe: 'einsatz',
+    extern: 'Johannes Rudolph (wattnpapa/erfassungsbogen)',
+  },
+];
 
 /** Apps, die ohne GitHub-Abfrage angezeigt werden (Rückfall). */
 export const BEKANNT: readonly string[] = ['tz-app-abstuetzen', 'tz-app-atemschutzprueftermine', 'tz-app-atemschutzueberwachung', 'tz-app-dme', 'tz-app-einsatzauftrag', 'tz-app-einsatztagebuch', 'tz-app-fuehrungsharke', 'tz-app-funkgeraete', 'tz-app-kraefteuebersicht', 'tz-app-lagekarte', 'tz-app-meldung', 'tz-app-memo', 'tz-app-schadenkonten'];
