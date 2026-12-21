@@ -79,6 +79,12 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
     beschreibung:
       'Expositionsdokumentation (Ex-Dok) im THW nach Vorlage V1.2 – Einsatzszenarien und Gefahrstoffe mit ZED-ID, betroffene Helfende mit RV-Nr., Dauer und Atemschutz, Nachtrag, PDF (A4 quer), Link & QR-Code, Übergabe als Anlage ins Einsatztagebuch. Daten bleiben lokal im Browser.',
   },
+  'tz-app-unfallanzeige': {
+    gruppe: 'sicherheit',
+    titel: 'Unfallanzeige',
+    beschreibung:
+      'Unfallanzeige nach Formular U 1000 – Originalformular ausgefüllt als PDF, Unterschrift am Gerät, Beiblatt für lange Schilderungen, Nachtrag, Link & QR-Code ohne Personen- und Gesundheitsdaten, Übergabe als Anlage ins Einsatztagebuch. Daten bleiben lokal im Browser.',
+  },
   'tz-app-gefaehrdungsbeurteilung': {
     gruppe: 'einsatz',
     titel: 'Gefährdungsbeurteilung',
@@ -169,7 +175,7 @@ export const EXTERNE_APPS: readonly App[] = [
 ];
 
 /** Apps, die ohne GitHub-Abfrage angezeigt werden (Rückfall). */
-export const BEKANNT: readonly string[] = ['tz-app-abstuetzen', 'tz-app-atemschutzprueftermine', 'tz-app-atemschutzueberwachung', 'tz-app-dme', 'tz-app-einsatzauftrag', 'tz-app-einsatztagebuch', 'tz-app-expodoku', 'tz-app-fuehrungsharke', 'tz-app-funkgeraete', 'tz-app-gefaehrdungsbeurteilung', 'tz-app-kraefteuebersicht', 'tz-app-lagekarte', 'tz-app-meldung', 'tz-app-memo', 'tz-app-schadenkonten'];
+export const BEKANNT: readonly string[] = ['tz-app-abstuetzen', 'tz-app-atemschutzprueftermine', 'tz-app-atemschutzueberwachung', 'tz-app-dme', 'tz-app-einsatzauftrag', 'tz-app-einsatztagebuch', 'tz-app-expodoku', 'tz-app-fuehrungsharke', 'tz-app-funkgeraete', 'tz-app-gefaehrdungsbeurteilung', 'tz-app-kraefteuebersicht', 'tz-app-lagekarte', 'tz-app-meldung', 'tz-app-memo', 'tz-app-schadenkonten', 'tz-app-unfallanzeige'];
 
 export const pagesUrl = (repo: string): string => `https://${GITHUB_NUTZER}.github.io/${repo}/`;
 
