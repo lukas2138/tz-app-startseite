@@ -47,7 +47,7 @@ In `src/apps.ts`:
 | Einstellung | Bedeutung |
 |---|---|
 | `ZUSATZ` | Titel/Beschreibung/Gruppe je Repository festlegen, oder mit `anzeigen: false` ausblenden |
-| `GRUPPEN` | Gruppen nach Verwendung und ihre Reihenfolge (derzeit **Einsatz**, **Gerätschaften**); innerhalb einer Gruppe alphabetisch. Apps ohne Gruppe stehen unter „Weitere Apps“ |
+| `GRUPPEN` | Gruppen nach Verwendung und ihre Reihenfolge (derzeit **Einsatz**, **Gerätschaften**, **Sicherheit und Gesundheitsschutz**); innerhalb einer Gruppe alphabetisch. Apps ohne Gruppe stehen unter „Weitere Apps“ |
 | `BEKANNT` | Apps, die ohne GitHub-Abfrage angezeigt werden (Rückfall) |
 | `AUSGESCHLOSSEN` | Repositories, die nie angezeigt werden |
 

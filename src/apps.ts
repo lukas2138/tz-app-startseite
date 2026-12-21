@@ -11,10 +11,11 @@ export const PRAEFIX = 'tz-app-';
 export const AUSGESCHLOSSEN: readonly string[] = ['tz-app-startseite', 'tz-app-kern'];
 
 /** Gruppen nach Verwendung, in dieser Reihenfolge auf der Startseite. */
-export type Gruppe = 'einsatz' | 'geraetschaften';
+export type Gruppe = 'einsatz' | 'geraetschaften' | 'sicherheit';
 export const GRUPPEN: readonly { id: Gruppe; titel: string }[] = [
   { id: 'einsatz', titel: 'Einsatz' },
   { id: 'geraetschaften', titel: 'Gerätschaften' },
+  { id: 'sicherheit', titel: 'Sicherheit und Gesundheitsschutz' },
 ];
 /** Überschrift für Apps ohne zugeordnete Gruppe (z. B. neu angelegte Repositories). */
 export const OHNE_GRUPPE_TITEL = 'Weitere Apps';
@@ -73,7 +74,7 @@ export const ZUSATZ: Readonly<Record<string, Zusatz>> = {
       'Allgemeiner Meldevordruck (Fb Fü 1) – Meldungen absenden und empfangen, PDF (A5) teilen, Link & QR-Code, Übergabe als Anlage ins Einsatztagebuch. Daten bleiben lokal im Browser.',
   },
   'tz-app-expodoku': {
-    gruppe: 'einsatz',
+    gruppe: 'sicherheit',
     titel: 'Expositionsdokumentation',
     beschreibung:
       'Expositionsdokumentation (Ex-Dok) im THW nach Vorlage V1.2 – Einsatzszenarien und Gefahrstoffe mit ZED-ID, betroffene Helfende mit RV-Nr., Dauer und Atemschutz, Nachtrag, PDF (A4 quer), Link & QR-Code, Übergabe als Anlage ins Einsatztagebuch. Daten bleiben lokal im Browser.',
