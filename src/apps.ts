@@ -14,8 +14,8 @@ export const AUSGESCHLOSSEN: readonly string[] = ['tz-app-startseite', 'tz-app-k
 export type Gruppe = 'einsatz' | 'geraetschaften' | 'sicherheit';
 export const GRUPPEN: readonly { id: Gruppe; titel: string }[] = [
   { id: 'einsatz', titel: 'Einsatz' },
-  { id: 'geraetschaften', titel: 'Gerätschaften' },
   { id: 'sicherheit', titel: 'Sicherheit und Gesundheitsschutz' },
+  { id: 'geraetschaften', titel: 'Gerätschaften' },
 ];
 /** Überschrift für Apps ohne zugeordnete Gruppe (z. B. neu angelegte Repositories). */
 export const OHNE_GRUPPE_TITEL = 'Weitere Apps';
